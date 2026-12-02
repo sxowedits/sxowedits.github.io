@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sxow video editing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Italiana&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sxow's own editorial portfolio, confident and quiet, every line deliberate.
+   IDEA: a site that edits itself together: dashed wireframes snap into finished blocks, like a rough cut becoming a final cut.
+   PICTURE: the giant three-line wordmark plus the drawn 01 circle; below, clip slots that draw their own frames.
+   COLOUR and TYPE: sxow's brand: cream #F5EFE4, ink #161616, one dark band; Bebas Neue, Italiana, Montserrat.
+   LAYOUT: one framed sheet with a 3-cell top bar, hero, dark work band, services, pitch, terms grid, black contact block. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F5EFE4,#121211);--ink:light-dark(#161616,#F5EFE4);--mut:light-dark(#5B554C,#A9A296);
+  --band:light-dark(#1C1C1C,#050505);--cbg:light-dark(#161616,#F5EFE4);--cink:light-dark(#F5EFE4,#161616);--cmut:light-dark(#A9A296,#5B554C);
+  --wire:light-dark(rgba(22,22,22,.45),rgba(245,239,228,.45));
+  --ease:cubic-bezier(.2,.7,.2,1);--snap:cubic-bezier(.7,0,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.page{max-width:1360px;margin:0 auto;padding:40px clamp(12px,4vw,56px) 110px}
+.cap{font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+.bb{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400}
+.it{font-family:Italiana,Didot,serif;font-weight:400}
+
+/* window bar + frame */
+.bar{background:var(--ink);border-radius:14px 14px 0 0;height:42px;display:flex;align-items:center;gap:10px;padding:0 22px;transform-origin:top;transform:scaleY(0);transition:transform .6s var(--snap)}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--bg);transform:scale(0);transition:transform .4s var(--ease)}
+.lit .bar{transform:none}.lit .bar i{transform:none}
+.lit .bar i:nth-child(1){transition-delay:.35s}.lit .bar i:nth-child(2){transition-delay:.45s}.lit .bar i:nth-child(3){transition-delay:.55s}
+.frame{position:relative;border:1px solid transparent;border-top:0;transition:border-color 1s .3s}
+.lit .frame{border-color:var(--ink)}
+section,nav,footer{position:relative}
+
+/* building blocks: a dashed wireframe draws itself, then the real content drops in */
+.w{position:relative}
+.w>.t{display:block;opacity:0}
+.w::after{content:"";position:absolute;inset:-6px;border:1px dashed var(--wire);opacity:0;pointer-events:none}
+.on .w::after{animation:wire 1.25s var(--d,0ms) both}
+.on .w>.t{animation:rise .75s var(--ease) calc(var(--d,0ms) + .42s) both}
+@keyframes wire{0%{opacity:1;clip-path:inset(0 100% 100% 0)}35%{opacity:1;clip-path:inset(0)}72%{opacity:1;clip-path:inset(0)}100%{opacity:0;clip-path:inset(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(.45em);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.hl,.vl{position:absolute;background:currentColor;pointer-events:none}
+.hl{left:0;right:0;bottom:0;height:1px;transform:scaleX(0);transform-origin:left}
+.vl{top:0;bottom:0;width:1px;transform:scaleY(0);transform-origin:top}
+.on .hl{animation:sx .9s var(--snap) var(--d,0ms) both}.on .vl{animation:sy .9s var(--snap) var(--d,0ms) both}
+@keyframes sx{to{transform:scaleX(1)}}@keyframes sy{to{transform:scaleY(1)}}
+.draw circle,.draw path{stroke-dasharray:420;stroke-dashoffset:420}
+.on .draw circle,.on .draw path{animation:dash 1.3s var(--snap) var(--d,0ms) forwards}
+@keyframes dash{to{stroke-dashoffset:0}}
+
+/* nav */
+nav{display:flex;flex-wrap:wrap}
+nav a{flex:1 1 200px;padding:18px 24px;position:relative;display:flex;align-items:center;gap:14px}
+nav a:nth-child(2){justify-content:center}nav a:nth-child(3){justify-content:flex-end}
+nav a:hover .t{color:var(--mut)}
+nav .vl{right:0}
+
+/* hero */
+.hero{display:flex;flex-wrap:wrap;gap:48px;padding:clamp(32px,6vw,88px) clamp(20px,5vw,72px);align-items:flex-end}
+.hero h1{flex:3 1 520px;margin:0;font-size:clamp(64px,11vw,176px);line-height:.88;letter-spacing:.01em;display:grid;gap:.06em}
+.side{flex:2 1 320px;display:flex;flex-direction:column;gap:28px}
+.ring{width:132px;height:132px;position:relative;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0}
+.ring .w{font-size:64px;line-height:1}
+.rule{height:1px;position:relative}
+.lede{margin:0;font-size:17px;line-height:1.6;max-width:60ch}
+.tag{margin:0;font-size:30px;line-height:1.2}
+
+/* dark work band */
+.dark{color:#F5EFE4;display:flex;--wire:rgba(245,239,228,.5);isolation:isolate}
+.dark::before,.contact::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleY(0)}
+.dark::before{background:var(--band)}
+.on.dark::before{animation:sy 1s var(--snap) both}
+.dark::before{transform-origin:center}
+.strip{flex:0 0 52px;position:relative;display:flex;justify-content:center;padding-top:32px}
+.strip .t{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+.dark .strip{color:#A9A296}.dark .strip .vl{right:0;background:#3A3833}
+.inner{flex:1 1 auto;padding:clamp(24px,5vw,64px);display:flex;flex-direction:column;gap:40px}
+.row{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-end}
+.feat{flex:1 1 280px;display:flex;flex-direction:column;gap:18px}
+.feat h2{margin:0;font-size:clamp(44px,5vw,72px);line-height:1.02;display:grid}
+.small{font-size:13px;color:#A9A296;margin:0}
+.slot{position:relative;display:grid;place-items:center;align-content:center;gap:14px;background:transparent;transition:background .7s calc(var(--d,0ms) + .6s)}
+.slot::before{content:"";position:absolute;inset:0;border:1px solid #5A564F;clip-path:inset(0 100% 100% 0);pointer-events:none}
+.on .slot::before{animation:box 1s var(--snap) var(--d,0ms) both}
+@keyframes box{to{clip-path:inset(0)}}
+.on .slot{background:#262626}
+.slot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.slot .lab{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#A9A296;opacity:0;transition:opacity .5s calc(var(--d,0ms) + 1s)}
+.on .slot .lab{opacity:1}
+.big{flex:2 1 520px;aspect-ratio:16/9}
+fig,figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.v916{flex:0 1 220px}.v916 .slot{aspect-ratio:9/16}
+.v169{flex:1 1 380px}.v169 .slot{aspect-ratio:16/9}
+figcaption{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#A9A296}
+
+/* services */
+.svc{display:flex}
+.svc .strip{color:var(--mut)}
+.svc .inner{flex-direction:row;flex-wrap:wrap;gap:48px;padding:clamp(28px,5vw,72px)}
+.svc h2{flex:1 1 260px;margin:0;font-size:clamp(52px,6vw,88px);line-height:.98;display:grid;align-content:start}
+ol{flex:2 1 480px;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:30px}
+ol li .t{display:flex;gap:24px;align-items:baseline}
+ol .n{font-size:40px;min-width:64px}
+ol b{display:block;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+ol span span{display:block;font-size:15px;color:var(--mut)}
+ol li:nth-child(2){padding-left:clamp(0px,4vw,64px)}ol li:nth-child(3){padding-left:clamp(0px,8vw,128px)}ol li:nth-child(4){padding-left:clamp(0px,12vw,192px)}
+
+/* pitch */
+.pitch{display:flex;flex-wrap:wrap;gap:40px;padding:clamp(36px,6vw,96px) clamp(20px,5vw,72px);align-items:center}
+.pitch p{margin:0}
+.pitch .body{flex:1 1 320px;max-width:440px;font-size:15px;line-height:1.7}
+.pitch .quote{flex:1 1 420px;font-size:clamp(48px,6vw,92px);line-height:1;text-align:right}
+
+/* terms */
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.term{padding:36px 32px;position:relative;display:flex;flex-direction:column;gap:14px}
+.term .vl{right:0}
+.term .k{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.term .h{font-size:30px;line-height:1.15}
+.term .d{font-size:14px;color:var(--mut)}
+
+/* contact */
+.contact{color:var(--cink);display:flex;flex-wrap:wrap;gap:40px;padding:clamp(36px,6vw,88px) clamp(20px,5vw,72px);align-items:flex-end;--wire:color-mix(in srgb,var(--cink) 50%,transparent);isolation:isolate}
+.contact::before{background:var(--cbg);transform:scaleX(0);transform-origin:left}
+.on.contact::before{animation:sx 1s var(--snap) both}
+.contact h2{flex:3 1 480px;margin:0;font-size:clamp(64px,9vw,144px);line-height:.9;display:grid}
+.cside{flex:2 1 300px;display:flex;flex-direction:column;gap:18px}
+.cside .cap{color:var(--cmut);font-size:11px}
+.handle{display:flex;align-items:center;gap:16px}
+.handle .w{font-size:56px;line-height:1}
+.cside .rule{color:#5A564F}
+.cside p{margin:0;font-size:14px;color:var(--cmut)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:18px 24px;font-size:10px;letter-spacing:.26em;text-transform:uppercase}
+
+/* build meter */
+.hud{position:fixed;right:16px;bottom:16px;z-index:5;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;font-size:12px;box-shadow:0 8px 30px rgba(0,0,0,.18);max-width:calc(100vw - 32px)}
+.hud .m{width:90px;height:3px;background:color-mix(in srgb,var(--bg) 25%,transparent);border-radius:3px;overflow:hidden;flex:none}
+.hud .m i{display:block;height:100%;width:0;background:var(--bg);transition:width .6s var(--ease)}
+.hud .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud button{font:600 12px Montserrat,sans-serif;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);background:transparent;color:inherit;cursor:pointer;display:none}
+.hud.done button{display:block}.hud.done .m{display:none}
+.hud button:focus-visible,nav a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* the crew: multiplayer-style cursors that drag out each block */
+.crew{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.bot{position:absolute;left:0;top:0;will-change:transform;transition:opacity .5s}
+.bot svg{display:block;transform-origin:3px 3px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
+.bot span{position:absolute;left:15px;top:18px;background:var(--c);color:#fff;font:600 11px/1 Montserrat,sans-serif;letter-spacing:.02em;padding:5px 9px;border-radius:4px 999px 999px 999px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.tap{position:absolute;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:2px solid var(--c);pointer-events:none}
+.bot.gone{opacity:0}
+
+@media (max-width:600px){
+  .bot span{font-size:10px;padding:4px 7px}
+  nav a{flex-basis:100%;justify-content:flex-start!important;padding:14px 18px}
+  nav .vl{display:none}
+  .strip{flex-basis:36px}
+  .term .vl{display:none}
+  .v916{flex:1 1 40%}.v169{flex-basis:100%}
+  .hud .m{width:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="frame">
+
+    <nav data-s="Drawing the frame" data-intro aria-label="Main">
+      <a href="#contact" class="cap"><span class="w"><span class="t">Discord · sxow.exe</span></span><i class="vl"></i></a>
+      <a href="#top" class="cap"><span class="w"><span class="t">sxow edits</span></span><i class="vl"></i></a>
+      <a href="#work" class="cap"><span class="w"><span class="t">Editing portfolio →</span></span></a>
+      <i class="hl"></i>
+    </nav>
+
+    <header class="hero" data-s="Setting the headline" data-intro>
+      <h1 class="bb">
+        <span class="w"><span class="t">sxow</span></span>
+        <span class="w"><span class="t">video editing</span></span>
+        <span class="w"><span class="t">portfolio</span></span>
+      </h1>
+      <div class="side">
+        <div class="ring">
+          <svg class="draw" viewBox="0 0 132 132" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="66" cy="66" r="65"/></svg>
+          <span class="w bb"><span class="t">01</span></span>
+        </div>
+        <div class="rule"><i class="hl"></i></div>
+        <p class="lede w"><span class="t">sxow is a video editor who turns raw footage into videos people actually finish. Stream highlights, YouTube videos, Shorts and montages: tight cuts, no dead air, and every stumble trimmed out.</span></p>
+        <p class="tag it w"><span class="t">Edits worth watching to the end.</span></p>
+      </div>
+      <i class="hl"></i>
+    </header>
+
+    <section class="dark" id="work" data-s="Cutting in the clips" aria-label="Latest work">
+      <div class="strip"><span class="w"><span class="t">Latest work</span></span><i class="vl"></i></div>
+      <div class="inner">
+        <div class="row">
+          <div class="feat">
+            <h2 class="it"><span class="w"><span class="t">Cut tight,</span></span><span class="w"><span class="t">paced to keep</span></span><span class="w"><span class="t">you watching</span></span></h2>
+            <p class="small w"><span class="t">Featured project · Stream highlight</span></p>
+          </div>
+          <div class="slot big" id="clip-feature"></div>
+        </div>
+        <div class="row" id="clips"></div>
+      </div>
+    </section>
+
+    <section class="svc" data-s="Listing the services" aria-label="Services">
+      <div class="strip"><span class="w"><span class="t">Services</span></span><i class="vl"></i></div>
+      <div class="inner">
+        <h2 class="it"><span class="w"><span class="t">What</span></span><span class="w"><span class="t">I edit</span></span></h2>
+        <ol id="svc"></ol>
+      </div>
+      <i class="hl"></i>
+    </section>
+
+    <section class="pitch" data-s="Writing the pitch" aria-label="How it works">
+      <p class="body w"><span class="t">Send me the raw footage and tell me what you want. I cut the dead air, the stumbles and the slow parts, and send back a video you're proud to post.</span></p>
+      <p class="quote it"><span class="w"><span class="t">Every second</span></span><span class="w"><span class="t">earns its place</span></span></p>
+      <i class="hl"></i>
+    </section>
+
+    <section class="terms" id="terms" data-s="Pricing the terms" aria-label="Terms"></section>
+
+    <section class="contact" id="contact" data-s="Wiring up contact" aria-label="Contact">
+      <h2 class="bb"><span class="w"><span class="t">Let's work</span></span><span class="w"><span class="t">together</span></span></h2>
+      <div class="cside">
+        <span class="cap w"><span class="t">Send your footage on Discord</span></span>
+        <div class="handle">
+          <svg class="draw" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8h26v16H14l-7 6v-6H5z"/></svg>
+          <span class="w it"><span class="t">sxow.exe</span></span>
+        </div>
+        <div class="rule"><i class="hl"></i></div>
+        <p class="w"><span class="t">DM me what you're making and a link to your footage. I'll reply with a quote and a deadline.</span></p>
+      </div>
+    </section>
+
+    <footer data-s="Signing off" aria-label="Footer">
+      <span class="w"><span class="t">sxow edits</span></span>
+      <span class="w"><span class="t">Video editing portfolio</span></span>
+    </footer>
+  </div>
+</div>
+
+<div class="hud" role="status" aria-live="polite">
+  <span class="s" id="step">Starting the build</span>
+  <span class="m" aria-hidden="true"><i id="meter"></i></span>
+  <span id="pct">0%</span>
+  <button type="button" id="again">Rebuild</button>
+</div>
+
+<script>
+{
+  // Drop a clip in by setting src to a video file published next to this page (mp4, under 32 MB).
+  const feature = {cap:'Add your best clip', src:''};
+  const clips = [
+    {shape:'v916', cap:'Short', src:''},
+    {shape:'v916', cap:'TikTok', src:''},
+    {shape:'v169', cap:'Montage', src:''}
+  ];
+  const services = [
+    ['01.','Stream highlights','Hours of stream cut down to the moments worth watching.'],
+    ['02.','YouTube long-form','Jump cuts, flubs trimmed, sound effects where they land.'],
+    ['03.','Shorts & TikToks','Vertical clips built to hook in the first second.'],
+    ['04.','Montages','Gameplay and clips cut to the beat.']
+  ];
+  const terms = [
+    ['Pricing','Quoted per project','Every video is different, so I price it once I see the footage.'],
+    ['Payment','Venmo or Apple Cash','You pay after I deliver the finished edit.'],
+    ['Revisions','2–3 included',"Tell me what to change and I'll fix it."],
+    ['Turnaround','Set per project','You get a deadline along with the quote.']
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const play = '<svg class="draw" width="48" height="48" viewBox="0 0 56 56" fill="none" stroke="#F5EFE4" stroke-width="1.3" aria-hidden="true"><circle cx="28" cy="28" r="27"/><path d="M23 19l14 9-14 9z"/></svg>';
+  const fill = c => c.src ? `<video src="${esc(c.src)}" controls playsinline preload="metadata"></video>` : `${play}<span class="lab">${esc(c.cap === feature.cap ? 'Featured clip · coming soon' : 'Coming soon')}</span>`;
+
+  document.getElementById('clip-feature').innerHTML = fill(feature);
+  document.getElementById('clips').innerHTML = clips.map(c =>
+    `<figure class="${c.shape}"><div class="slot">${fill(c)}</div><figcaption class="w"><span class="t">${esc(c.cap)}</span></figcaption></figure>`).join('');
+  document.getElementById('svc').innerHTML = services.map(s =>
+    `<li class="w"><span class="t"><span class="n it">${esc(s[0])}</span><span><b>${esc(s[1])}</b><span>${esc(s[2])}</span></span></span></li>`).join('');
+  document.getElementById('terms').innerHTML = terms.map((t, i) =>
+    `<div class="term"><span class="k w"><span class="t">${esc(t[0])}</span></span><span class="h it w"><span class="t">${esc(t[1])}</span></span><span class="d w"><span class="t">${esc(t[2])}</span></span>${i < terms.length - 1 ? '<i class="vl"></i>' : ''}</div>`).join('') + '<i class="hl"></i>';
+
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const page = document.querySelector('.page');
+  const parts = [...document.querySelectorAll('[data-s]')];
+  const hud = document.querySelector('.hud');
+  const stepEl = document.getElementById('step'), meter = document.getElementById('meter'), pct = document.getElementById('pct');
+  parts.forEach(s => { let i = 0; s.querySelectorAll('.w,.hl,.vl,.slot,.draw').forEach(e => e.style.setProperty('--d', (i++ * 95) + 'ms')); });
+
+  // The crew: springy cursors that fly to each block on a curved path, click, and drag out its wireframe.
+  const layer = document.createElement('div');
+  layer.className = 'crew'; layer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(layer);
+  const roster = [['Cut', '#FF5A36'], ['Trim', '#2F6BFF'], ['Sync', '#12A36D'], ['Grade', '#B14CF0'],
+                  ['Boom', '#E89A00'], ['Mix', '#E8337D'], ['Splice', '#0FA9BD'], ['Render', '#6B4EFF']];
+  const rnd = (lo, hi) => lo + Math.random() * (hi - lo);
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const crew = calm ? [] : roster.slice(0, innerWidth < 600 ? 5 : 8).map(([n, c]) => {
+    const el = document.createElement('div');
+    el.className = 'bot'; el.style.setProperty('--c', c);
+    el.innerHTML = `<svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 2l15 9-6.8 1.7L7 20z" fill="${c}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span>${n}</span>`;
+    layer.appendChild(el);
+    const x = innerWidth + rnd(40, 200), y = rnd(.15, .9) * innerHeight;
+    return {el, svg: el.firstElementChild, tag: el.lastElementChild, color: c, x, y, vx: 0, vy: 0,
+      k: rnd(150, 230), damp: rnd(17, 24), ph: rnd(0, 6.3), fq: rnd(.45, 1.05),
+      path: {kind: 'hold', x, y}, free: 0, roam: 0, task: null, done: false, pressed: false, home: null};
+  });
+  let timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, Math.max(0, ms)));
+  const easeIO = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+  const aim = (b, now) => {
+    const p = b.path;
+    if (p.kind === 'hold') return [p.x, p.y];
+    const e = easeIO(Math.min(1, (now - p.t0) / p.ms));
+    if (p.kind === 'line') return [p.ax + (p.bx - p.ax) * e, p.ay + (p.by - p.ay) * e];
+    const u = 1 - e;
+    return [u * u * p.ax + 2 * u * e * p.cx + e * e * p.bx, u * u * p.ay + 2 * u * e * p.cy + e * e * p.by];
+  };
+  const moveTo = (b, x, y, ms) => {
+    const [ax, ay] = aim(b, performance.now());
+    const dx = x - ax, dy = y - ay, len = Math.hypot(dx, dy) || 1, bend = rnd(-.3, .3) * len;
+    b.path = {kind: 'curve', ax, ay, bx: x, by: y, cx: (ax + x) / 2 - dy / len * bend, cy: (ay + y) / 2 + dx / len * bend, t0: performance.now(), ms};
+  };
+  const tap = b => {
+    const r = document.createElement('i');
+    r.className = 'tap'; r.style.setProperty('--c', b.color);
+    layer.appendChild(r);
+    const at = `translate(${b.x + 3}px,${b.y + 3}px)`;
+    r.animate([{transform: at + ' scale(.2)', opacity: .9}, {transform: at + ' scale(1.5)', opacity: 0}], {duration: 520, easing: 'ease-out'}).onfinish = () => r.remove();
+  };
+  let last = performance.now();
+  const tick = now => {
+    const dt = Math.min(.033, (now - last) / 1000); last = now;
+    for (const b of crew) {
+      let [tx, ty] = aim(b, now);
+      const wob = b.path.kind === 'line' ? .5 : 2.2, sec = now / 1000;
+      tx += Math.sin(sec * b.fq * 6.28 + b.ph) * wob;
+      ty += Math.cos(sec * b.fq * 4.9 + b.ph * 1.3) * wob;
+      b.vx += (b.k * (tx - b.x) - b.damp * b.vx) * dt;
+      b.vy += (b.k * (ty - b.y) - b.damp * b.vy) * dt;
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      const tilt = clamp(b.vx * .014, -16, 16);
+      b.el.style.transform = `translate(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px)`;
+      b.svg.style.transform = `rotate(${tilt.toFixed(1)}deg) scale(${b.pressed ? .8 : 1})`;
+      b.tag.style.transform = `translate(${clamp(-b.vx * .03, -14, 14).toFixed(1)}px,${clamp(-b.vy * .03, -10, 10).toFixed(1)}px)`;
+    }
+    requestAnimationFrame(tick);
+  };
+  if (crew.length) requestAnimationFrame(tick);
+
+  const assign = s => {
+    if (!crew.length) return;
+    const now = performance.now(), travel = 480;
+    const jobs = [...s.querySelectorAll('.w,.hl,.vl,.slot')]
+      .map(e => ({e, d: parseFloat(e.style.getPropertyValue('--d')) || 0}))
+      .sort((p, q) => p.d - q.d);
+    jobs.forEach(({e, d}) => {
+      const startAt = now + d;
+      const pool = crew.filter(m => !m.done && m.free <= startAt - travel);
+      if (!pool.length) return;
+      const r0 = e.getBoundingClientRect();
+      const b = pool.sort((p, q) => Math.hypot(p.x - r0.left, p.y - r0.top) - Math.hypot(q.x - r0.left, q.y - r0.top))[0];
+      const isH = e.classList.contains('hl'), isV = e.classList.contains('vl'), line = isH || isV;
+      const drag = line || e.classList.contains('slot') ? 820 : 470;
+      b.free = startAt + drag + 180;
+      later(() => {
+        const r = e.getBoundingClientRect();
+        if ((!r.width && !r.height) || r.bottom < 0 || r.top > innerHeight) { b.task = null; return; }
+        const pad = line ? 0 : 6;
+        b.task = {x0: r.left - pad, y0: r.top - pad, x1: isV ? r.left : isH ? r.left + e.offsetWidth : r.right + pad, y1: isH ? r.top : isV ? r.top + e.offsetHeight : r.bottom + pad};
+        b.el.classList.remove('gone');
+        moveTo(b, b.task.x0, b.task.y0, travel - 80);
+      }, startAt - travel - now);
+      later(() => {
+        const t = b.task; if (!t) return;
+        b.task = null; b.pressed = true; tap(b);
+        b.path = {kind: 'line', ax: t.x0, ay: t.y0, bx: t.x1, by: t.y1, t0: performance.now(), ms: drag};
+        later(() => {
+          b.pressed = false; b.home = [t.x1, t.y1];
+          b.path = {kind: 'hold', x: t.x1 + rnd(10, 34), y: t.y1 + rnd(6, 30)};
+        }, drag);
+      }, startAt - now - 50);
+    });
+  };
+  // Between jobs each worker drifts near where it last worked, on its own rhythm.
+  if (crew.length) setInterval(() => {
+    const now = performance.now();
+    crew.forEach(b => {
+      if (b.done || b.task || now < b.free + 300 || now < b.roam) return;
+      b.roam = now + rnd(1800, 3800);
+      const [hx, hy] = b.home || [innerWidth * rnd(.45, .85), innerHeight * rnd(.35, .75)];
+      moveTo(b, clamp(hx + rnd(-150, 150), 24, innerWidth - 110), clamp(hy + rnd(-90, 120), 24, innerHeight - 70), rnd(900, 1700));
+    });
+  }, 350);
+  const clockOut = () => crew.forEach((b, i) => later(() => {
+    b.done = true;
+    moveTo(b, innerWidth + rnd(60, 160), innerHeight * rnd(.3, 1.1), rnd(1000, 1500));
+    later(() => b.el.classList.add('gone'), 600);
+  }, 1500 + i * 120));
+
+  let built = 0;
+  const show = label => {
+    const p = Math.round(built / parts.length * 100);
+    meter.style.width = p + '%'; pct.textContent = p + '%';
+    stepEl.textContent = p < 100 ? label : 'Site built';
+    hud.classList.toggle('done', p === 100);
+    if (p === 100) clockOut();
+  };
+  const build = s => { if (s.classList.contains('on')) return; s.classList.add('on'); built++; assign(s); show(s.dataset.s); };
+  const watcher = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) build(e.target); }), {threshold: .15, rootMargin: '0px 0px -8% 0px'});
+
+  const start = () => {
+    page.classList.add('lit');
+    const intro = parts.filter(s => s.hasAttribute('data-intro'));
+    const gap = calm ? 0 : 750;
+    intro.forEach((s, i) => setTimeout(() => build(s), calm ? 0 : 500 + i * gap));
+    setTimeout(() => parts.forEach(s => watcher.observe(s)), calm ? 0 : 500 + intro.length * gap);
+  };
+  document.getElementById('again').addEventListener('click', () => {
+    watcher.disconnect();
+    timers.forEach(clearTimeout); timers = [];
+    crew.forEach(b => { b.done = false; b.free = 0; b.roam = 0; b.task = null; b.pressed = false; b.home = null; b.el.classList.remove('gone'); });
+    parts.forEach(s => s.classList.remove('on'));
+    page.classList.remove('lit');
+    built = 0; show('Starting over');
+    scrollTo({top: 0, behavior: calm ? 'auto' : 'smooth'});
+    setTimeout(start, calm ? 0 : 700);
+  });
+  start();
+}
+</script>
+</body>
+</html>
