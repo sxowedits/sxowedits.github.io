@@ -97,6 +97,7 @@ nav .vl{right:0}
 .big{flex:2 1 520px;aspect-ratio:16/9}
 fig,figure{margin:0;display:flex;flex-direction:column;gap:12px}
 .v916{flex:0 1 220px}.v916 .slot{aspect-ratio:9/16}
+.v11{flex:0 1 300px}.v11 .slot{aspect-ratio:1/1}
 .v169{flex:1 1 380px}.v169 .slot{aspect-ratio:16/9}
 figcaption{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#A9A296}
 
@@ -171,7 +172,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
   nav .vl{display:none}
   .strip{flex-basis:36px}
   .term .vl{display:none}
-  .v916{flex:1 1 40%}.v169{flex-basis:100%}
+  .v916{flex:1 1 40%}.v11,.v169{flex-basis:100%}
   .hls .v916{max-width:calc(50% - 12px)}
   .hud .m{width:56px}
 }
@@ -296,6 +297,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
   const clips = [
     {shape:'v916', cap:'Short', src:''},
     {shape:'v916', cap:'TikTok', src:''},
+    {shape:'v11', cap:'Instagram', src:''},
     {shape:'v169', cap:'Montage', src:''}
   ];
   const services = [
