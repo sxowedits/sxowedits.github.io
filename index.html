@@ -297,7 +297,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
   const feature = {cap:'Add your best clip', src:''};
   const clips = [
     {shape:'v916', cap:'Short', src:''},
-    {shape:'v916', cap:'TikTok', src:''},
+    {shape:'v916', cap:'TikTok · POV camera roll', src:'tiktok-camera-roll.mp4', poster:'tiktok-camera-roll.jpg', loop:true},
     {shape:'v11', cap:'Instagram · Matcha promo', img:'matcha-post.jpg', alt:'Cup of matcha Instagram promo post by sxow'},
     {shape:'v169', cap:'Montage', src:''}
   ];
@@ -315,7 +315,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const play = '<svg class="draw" width="48" height="48" viewBox="0 0 56 56" fill="none" stroke="#F5EFE4" stroke-width="1.3" aria-hidden="true"><circle cx="28" cy="28" r="27"/><path d="M23 19l14 9-14 9z"/></svg>';
-  const fill = c => c.img ? `<img src="${esc(c.img)}" alt="${esc(c.alt || c.cap)}" loading="lazy">` : c.src ? `<video src="${esc(c.src)}" controls playsinline preload="metadata"></video>` : `${play}<span class="lab">${esc(c.cap === feature.cap ? 'Featured clip · coming soon' : 'Coming soon')}</span>`;
+  const fill = c => c.img ? `<img src="${esc(c.img)}" alt="${esc(c.alt || c.cap)}" loading="lazy">` : c.src ? `<video src="${esc(c.src)}"${c.poster ? ` poster="${esc(c.poster)}"` : ''}${c.loop ? ' loop' : ''} controls playsinline preload="metadata"></video>` : `${play}<span class="lab">${esc(c.cap === feature.cap ? 'Featured clip · coming soon' : 'Coming soon')}</span>`;
 
   document.getElementById('clip-feature').innerHTML = fill(feature);
   document.getElementById('clips').innerHTML = clips.map(c =>
