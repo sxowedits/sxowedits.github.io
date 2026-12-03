@@ -101,12 +101,6 @@ fig,figure{margin:0;display:flex;flex-direction:column;gap:12px}
 .v169{flex:1 1 380px}.v169 .slot{aspect-ratio:16/9}
 figcaption{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#A9A296}
 
-/* stream highlights */
-.hls{display:flex}
-.hls .strip{color:var(--mut)}
-.hls .small{color:var(--mut)}
-.hls .note{margin:0;font-size:15px;line-height:1.65;color:var(--mut);max-width:42ch}
-.hls figcaption{color:var(--mut)}
 .slot video,.slot img{opacity:0;transition:opacity .6s calc(var(--d,0ms) + .8s)}
 .on .slot video,.on .slot img{opacity:1}
 .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -174,7 +168,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
   .strip{flex-basis:36px}
   .term .vl{display:none}
   .v916{flex:1 1 40%}.v11,.v169{flex-basis:100%}
-  .hls .v916{max-width:calc(50% - 12px)}
   .hud .m{width:56px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -225,26 +218,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
         </div>
         <div class="row" id="clips"></div>
       </div>
-    </section>
-
-    <section class="hls" id="highlights" data-s="Cutting the stream highlights" aria-label="Stream highlights">
-      <div class="strip"><span class="w"><span class="t">Stream highlights</span></span><i class="vl"></i></div>
-      <div class="inner">
-        <div class="row">
-          <div class="feat">
-            <h2 class="it"><span class="w"><span class="t">Six hours</span></span><span class="w"><span class="t">of stream, cut to</span></span><span class="w"><span class="t">the good part</span></span></h2>
-            <p class="small w"><span class="t">Client · Stille, Hypixel SkyBlock streamer</span></p>
-            <p class="note w"><span class="t">A six-hour stream cut down to a 15-minute video, then clipped into a highlight reel and vertical Shorts.</span></p>
-          </div>
-          <div class="slot big"><video src="stille-highlights.mp4" poster="stille-highlights.jpg" controls playsinline preload="none"></video></div>
-        </div>
-        <div class="row">
-          <figure class="v916"><div class="slot"><video src="hide-and-seek.mp4" poster="hide-and-seek.jpg" controls playsinline preload="none"></video></div><figcaption class="w"><span class="t">He tried to hide from chat</span></figcaption></figure>
-          <figure class="v916"><div class="slot"><video src="greatest-healer.mp4" poster="greatest-healer.jpg" controls playsinline preload="none"></video></div><figcaption class="w"><span class="t">Greatest healer of all time</span></figcaption></figure>
-          <figure class="v916"><div class="slot"><video src="chat-vs-stille.mp4" poster="chat-vs-stille.jpg" controls playsinline preload="none"></video></div><figcaption class="w"><span class="t">Chat decided to grief him</span></figcaption></figure>
-        </div>
-      </div>
-      <i class="hl"></i>
     </section>
 
     <section class="svc" data-s="Listing the services" aria-label="Services">
